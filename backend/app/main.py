@@ -1,0 +1,49 @@
+from email.policy import HTTP
+
+from fastapi import FastAPI, HTTPException
+from fastapi.exceptions import RequestValidationError
+from fastapi.staticfiles import StaticFiles
+from app.config import UPLOAD_DIR
+from app.models.user import User
+from app.database import Base, engine
+from app.api import api
+from starlette.middleware.cors import CORSMiddleware
+from app.common.exceptions import (
+    BusinessException,
+    bussiness_exception_handler,
+    http_exception_handler,
+    validation_exception_handler,
+    global_exception_handler,
+)
+
+# 导入 User 后，Base.metadata 才知道有 users 这张表
+Base.metadata.create_all(bind=engine)  # 根据已加载的模型，在数据库中创建缺少的表
+app = FastAPI()  # 创建FastAPI应用对象
+app.include_router(api)  # 把汇总好的接口路由注册到应用。
+
+origins = [
+    "http://localhost:5173",  # frontend
+    "http://127.0.0.1:5173",
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,  # 允许的前端源，不要直接写["*"]
+    allow_credentials=True,  # ✅ 关键：允许前端携带 Authorization token
+    allow_methods=["*"],  # 允许所有请求方法 GET POST PUT DELETE OPTIONS
+    allow_headers=["*"],  # 允许所有请求头（包含Authorization）
+)
+
+# 注册自定义的异常
+app.add_exception_handler(BusinessException, bussiness_exception_handler)
+app.add_exception_handler(HTTPException, http_exception_handler)
+app.add_exception_handler(RequestValidationError, validation_exception_handler)
+# 全局的异常兜底，必须放在最后注册
+app.add_exception_handler(Exception, global_exception_handler)
+
+# 挂载静态的文件目录. http://127.0.0.1:8000/uploads/xxx.jpg
+app.mount("/uploads", StaticFiles(directory=UPLOAD_DIR), name="uploads")
+
+
+@app.get("/")
+def root():
+    return {"message": "FastAPI is running"}

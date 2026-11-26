@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1706" viewBox="0 0 1000 1706">
+<title>登录请求完整流程图</title>
+<desc>从 Login.vue 调用 loginApi，经 axios 实例、请求拦截器、后端生成响应、Axios 包装、响应拦截器，到页面 await 取得结果。</desc>
+<rect width="1000" height="1706" fill="white"/>
+<g font-family="Arial Unicode MS, PingFang SC, sans-serif" text-anchor="middle" fill="#0f172a">
+<text x="500" y="47" font-size="30" font-weight="bold">登录请求完整流程图</text>
+<text x="500" y="81" font-size="18" fill="#64748b">一次成功登录：从前端调用到取得响应结果</text>
+<rect x="90" y="124" width="820" height="104" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="168.0" font-size="23">Login.vue</text>
+<text x="500" y="200.0" font-size="23">await loginApi(form)</text>
+<path d="M500 230 V261" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 257 L500 268 L506 257 Z" fill="#64748b"/>
+<rect x="90" y="274" width="820" height="134" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="317.0" font-size="23">api/auth.js</text>
+<text x="500" y="349.0" font-size="23">loginApi 把地址、方法、form</text>
+<text x="500" y="381.0" font-size="23">交给 request</text>
+<path d="M500 410 V441" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 437 L500 448 L506 437 Z" fill="#64748b"/>
+<rect x="90" y="454" width="820" height="104" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="498.0" font-size="23">utils/request.js</text>
+<text x="500" y="530.0" font-size="23">request 就是 axios 实例 service</text>
+<path d="M500 560 V591" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 587 L500 598 L506 587 Z" fill="#64748b"/>
+<rect x="90" y="604" width="820" height="104" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="648.0" font-size="23">请求拦截器</text>
+<text x="500" y="680.0" font-size="23">读取 token，添加请求头</text>
+<path d="M500 710 V741" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 737 L500 748 L506 737 Z" fill="#64748b"/>
+<rect x="90" y="754" width="820" height="74" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="799.0" font-size="23">Axios 发送 HTTP 请求</text>
+<path d="M500 830 V861" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 857 L500 868 L506 857 Z" fill="#64748b"/>
+<rect x="90" y="874" width="820" height="104" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="918.0" font-size="23">后端登录接口</text>
+<text x="500" y="950.0" font-size="23">查询用户、验证密码、生成 token</text>
+<path d="M500 980 V1011" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 1007 L500 1018 L506 1007 Z" fill="#64748b"/>
+<rect x="90" y="1024" width="820" height="104" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="500" y="1068.0" font-size="23">后端 return Response.success(...)</text>
+<text x="500" y="1100.0" font-size="23">确定响应体：code、message、data</text>
+<path d="M500 1130 V1161" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 1157 L500 1168 L506 1157 Z" fill="#64748b"/>
+<text x="591" y="1157" font-size="16" fill="#64748b">HTTP 返回 JSON</text>
+<rect x="90" y="1174" width="820" height="104" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="500" y="1218.0" font-size="23">Axios 收到响应并包装</text>
+<text x="500" y="1250.0" font-size="23">axiosResponse：status、headers、data</text>
+<path d="M500 1280 V1311" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 1307 L500 1318 L506 1307 Z" fill="#64748b"/>
+<rect x="90" y="1324" width="820" height="104" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+<text x="500" y="1368.0" font-size="23">响应拦截器</text>
+<text x="500" y="1400.0" font-size="23">return axiosResponse.data</text>
+<path d="M500 1430 V1461" fill="none" stroke="#64748b" stroke-width="2"/>
+<path d="M494 1457 L500 1468 L506 1457 Z" fill="#64748b"/>
+<rect x="90" y="1474" width="820" height="104" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="500" y="1518.0" font-size="23">Login.vue 的 await 得到结果</text>
+<text x="500" y="1550.0" font-size="23">loginResult：code、message、data</text>
+<text x="500" y="1637" font-size="18" fill="#475569">业务响应体由后端构造；Axios 包装；响应拦截器取出 data。</text>
+<text x="500" y="1669" font-size="18" fill="#475569">loginApi 调用立即返回 Promise；await 等待其最终结果。</text>
+</g></svg>

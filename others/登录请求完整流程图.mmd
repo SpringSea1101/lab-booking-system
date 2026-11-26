@@ -1,0 +1,20 @@
+flowchart TD
+    A["Login.vue<br/>await loginApi(form)"]
+    B["api/auth.js<br/>loginApi 把地址、方法、form<br/>交给 request"]
+    C["utils/request.js<br/>request 就是 axios 实例 service"]
+    D["请求拦截器<br/>读取 token，添加请求头"]
+    E["Axios 发送 HTTP 请求"]
+    F["后端登录接口<br/>查询用户、验证密码、生成 token"]
+    G["后端 return Response.success(...)<br/>确定响应体：code、message、data"]
+    H["Axios 收到响应并包装<br/>axiosResponse：status、headers、data"]
+    I["响应拦截器<br/>return axiosResponse.data"]
+    J["Login.vue 的 await 得到结果<br/>loginResult：code、message、data"]
+
+    A --> B --> C --> D --> E
+    E --> F --> G
+    G -->|"HTTP 返回 JSON"| H
+    H --> I --> J
+
+    style G fill:#dcfce7,stroke:#16a34a
+    style H fill:#dbeafe,stroke:#2563eb
+    style I fill:#fef3c7,stroke:#d97706

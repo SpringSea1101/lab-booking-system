@@ -1,0 +1,14 @@
+practice/
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+dist/
+backend/uploads/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+.DS_Store
