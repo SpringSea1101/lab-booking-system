@@ -42,6 +42,6 @@ def upload(file: UploadFile = File(...)):
             "original_name": original_name,
             "disk_name": disk_name,
             "size": file.size,
-            "url": f"/files/{disk_name}",
+            "url": f"/uploads/{disk_name}",
         }
     )

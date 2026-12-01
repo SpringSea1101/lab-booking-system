@@ -1,0 +1,70 @@
+import email
+from os import name
+
+from app.common.exceptions import BusinessException
+from app.common.response import PageResponse
+from app.models.lab import Lab
+from app.schemas.lab import (
+    LabCreateRequest,
+    LabResponse,
+    LabUpdateRequest,
+)
+from sqlalchemy.orm import Session
+from operator import or_
+
+
+def get_lab_page_list(
+    db: Session, page: int, page_size: int, keywords: str | None = None
+):
+    """分页模糊查询列表"""
+    # select * from lab where name like '%计算机%
+    query = db.query(Lab)
+    if keywords:
+        query = query.filter(Lab.name.ilike(f"%{keywords}%"))
+    total = query.count()
+    items = (
+        query.order_by(Lab.id.desc())
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+        .all()  # 查询结果是一个列表
+    )  # 返回的是orm对象
+    return PageResponse(
+        list=[LabResponse.model_validate(item) for item in items], total=total
+    )
+
+
+def create_lab(db: Session, data: LabCreateRequest):
+    """新增"""
+    exist = db.query(Lab).filter(Lab.name == data.name).first()
+    if exist:
+        raise BusinessException(message="实验室已存在")
+
+    lab_dict = data.model_dump(exclude_none=True)  # pydantic对象转换成字典
+    lab = Lab(**lab_dict)  # {"key": "value"} -> key=value
+    db.add(lab)
+    db.commit()
+    db.refresh(lab)
+    return LabResponse.model_validate(lab)
+
+
+def update_lab(db: Session, lab_id: int, data: LabUpdateRequest):
+    """更新"""
+    lab = db.query(Lab).filter(Lab.id == lab_id).first()
+    if not lab:
+        raise BusinessException(message="实验室不存在")
+    payload = data.model_dump(exclude_none=True)
+    for field, value in payload.items():
+        setattr(lab, field, value)
+
+    db.commit()
+    db.refresh(lab)
+    return LabResponse.model_validate(lab)
+
+
+def delete_lab(db: Session, lab_id: int):
+    """删除"""
+    lab = db.query(Lab).filter(Lab.id == lab_id).first()
+    if not lab:
+        raise BusinessException(message="实验室不存在")
+    db.delete(lab)
+    db.commit()
