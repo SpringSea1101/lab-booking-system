@@ -131,7 +131,7 @@
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button>取消</el-button>
+        <el-button @click="dialogVisible = false">取消</el-button>
         <el-button type="primary" :loading="formLoading" @click="handleSave">确定</el-button>
       </template>
     </el-dialog>
@@ -144,7 +144,6 @@ import { getLabPageList, updateLabApi, createLabApi, deleteLabApi } from '@/api/
 import { Search, Plus } from '@element-plus/icons-vue'
 import { create } from 'axios'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { lo } from 'element-plus/es/locales.mjs'
 import { uploadFileApi } from '@/api/file'
 
 const params = reactive({

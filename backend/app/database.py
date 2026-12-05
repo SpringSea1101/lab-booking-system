@@ -20,7 +20,7 @@ def get_db():
 # 所有数据库模型共同继承的基类
 class Base(DeclarativeBase):
     id: Mapped[int] = mapped_column(
-        primary_key=True, autoincrement=True, comment="主键ID"
+        primary_key=True, autoincrement=True, comment="主键ID", sort_order=-1
     )
     create_time: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.now, comment="创建时间"

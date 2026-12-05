@@ -9,6 +9,18 @@ export function getLabPageList(params) {
   })
 }
 
+/* 
+根据ID查询实验室详情
+ @param {Number} lab_id 实验室ID
+ @returns {Promise} Promise对象
+*/
+export function getLab(lab_id) {
+  return request({
+    url: `/api/lab/${lab_id}`,
+    method: 'get'
+  })
+}
+
 /** 新增 */
 export function createLabApi(data) {
   return request({

@@ -38,16 +38,20 @@
       </el-header>
       <el-container>
         <el-aside width="220px">
-          <el-menu style="height: 100%" router :default-active="router.path">
+          <el-menu style="height: 100%" router :default-active="router.currentRoute.value.path">
             <el-menu-item index="/manager/home">
               <el-icon><icon-menu /></el-icon>
               <span>系统首页</span>
+            </el-menu-item>
+            <el-menu-item index="/manager/lablist" v-if="userInfo?.role === 'student'">
+              <el-icon><OfficeBuilding /></el-icon>
+              <span>实验室列表</span>
             </el-menu-item>
             <el-menu-item index="/manager/lab" v-if="userInfo?.role === 'admin'">
               <el-icon><House /></el-icon>
               <span>实验室管理</span>
             </el-menu-item>
-            <el-menu-item index="/manager/equ">
+            <el-menu-item index="/manager/equipment" v-if="userInfo?.role === 'admin'">
               <el-icon><Setting /></el-icon>
               <span>设备管理</span>
             </el-menu-item>
@@ -67,7 +71,7 @@
 
 <script setup>
 import { logout } from '@/utils/auth'
-import { Menu as IconMenu, House, Setting, User } from '@element-plus/icons-vue'
+import { Menu as IconMenu, House, Setting, User, OfficeBuilding } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
 import { useUser } from '@/utils/user'
 import { computed } from 'vue'
