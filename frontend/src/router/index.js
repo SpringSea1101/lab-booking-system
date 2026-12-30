@@ -32,6 +32,11 @@ const router = createRouter({
           name: 'AuditReservation',
           component: () => import('@/views/AuditReservation.vue')
         },
+        {
+          path: 'ai-chat',
+          name: 'AIChat',
+          component: () => import('@/views/AIChat.vue')
+        },
         { path: 'lablist', name: 'LabList', component: () => import('@/views/LabList.vue') }
       ]
     },

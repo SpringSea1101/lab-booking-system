@@ -1,6 +1,10 @@
+import asyncio
 from email.policy import HTTP
+from traceback import print_exc
+import traceback
 
 from fastapi import FastAPI, HTTPException
+from contextlib import asynccontextmanager
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from app.config import UPLOAD_DIR
@@ -18,11 +22,28 @@ from app.common.exceptions import (
     validation_exception_handler,
     global_exception_handler,
 )
+from app.services import kb_service, reservation_service
 
 # 导入 User 后，Base.metadata 才知道有 users 这张表
 Base.metadata.create_all(bind=engine)  # 根据已加载的模型，在数据库中创建缺少的表
-app = FastAPI()  # 创建FastAPI应用对象
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        await asyncio.to_thread(kb_service.warmup)
+    except Exception:
+        traceback.print_exc()
+    task = asyncio.create_task(
+        reservation_service.run_expire_scan()
+    )  # 启动项目开启异步的扫描任务
+    yield
+    task.cancel()  # 关闭项目 同时取消一步任务
+
+
+app = FastAPI(lifespan=lifespan)  # 创建FastAPI应用对象
 app.include_router(api)  # 把汇总好的接口路由注册到应用。
+
 
 origins = [
     "http://localhost:5173",  # frontend

@@ -188,7 +188,7 @@ const handleCreate = () => {
   dialogVisible.value = true
 }
 
-const handleEdit = () => {
+const handleEdit = (row) => {
   resetForm()
   Object.assign(form, {
     id: row.id,

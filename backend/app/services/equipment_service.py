@@ -65,6 +65,7 @@ def update_equipment(db: Session, equipment_id: int, data: EquipmentUpdateReques
     lab = db.query(Lab).filter(Lab.id == lab_id).first()
     if not lab:
         raise BusinessException(message="实验室不存在")
+    # 检查是否存在同名设备
     exist = (
         db.query(Equipment)
         .filter(
@@ -84,7 +85,7 @@ def update_equipment(db: Session, equipment_id: int, data: EquipmentUpdateReques
     db.refresh(equipment)
     res = EquipmentResponse.model_validate(equipment)
     res.lab_name = equipment.lab.name if equipment.lab else None
-    return EquipmentResponse.model_validate(equipment)
+    return res
 
 
 def delete_equipment(db: Session, equipment_id: int):

@@ -5,7 +5,7 @@ import request from '@/utils/request' //request就是service
 */
 export function getUserInfo(data) {
   return request({
-    url: 'api/user/me',
+    url: '/api/user/me',
     method: 'get',
     data
   })

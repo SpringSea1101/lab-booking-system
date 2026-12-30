@@ -5,7 +5,7 @@ import { ElMessage } from 'element-plus'
 
 const service = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '',
-  timeout: 30000
+  timeout: 60000
 })
 
 // 请求拦截器的配置

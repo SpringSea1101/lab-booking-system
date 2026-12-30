@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends
 from app.common.response import Response
 from app.database import get_db
+from app.models.user import User
 from app.schemas.lab import (
     LabCreateRequest,
     LabUpdateRequest,
@@ -30,7 +31,7 @@ def get_lab_list(
 @router.get("/{lab_id}")
 def get_lab(
     lab_id: int,
-    current_user: Lab = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
     """获取实验室信息"""

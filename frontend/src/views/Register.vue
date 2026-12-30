@@ -89,7 +89,7 @@ const rules = {
 const register = async () => {
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) {
-    retrun
+    return
   }
   loadingValue.value = true
   try {
